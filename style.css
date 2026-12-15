@@ -42,7 +42,7 @@ main {
 }
 
 section{
-	width: 80%;
+	max-width: 80%;
 	padding: 1rem;
 	margin: 15px auto;
 	background: var(--panel);
@@ -55,7 +55,8 @@ h3{
 }
 
 .table-small{
-	width: 25%;
+	max-width: 100%;
+    table-layout: fixed;
 }
 
 .bag, .stats, .stats-equip{
@@ -63,7 +64,7 @@ h3{
 }
 
 td.item, td.equip{
-	width: 70px;
+	min-width: 70px;
 	height: 70px;
 	border: 2px solid green;
 }
@@ -162,4 +163,31 @@ form{
 .rest-button:focus-visible {
     outline: 3px solid #f3e2b3;
     outline-offset: 2px;
+}
+
+@media(min-width: 800px){
+    .bag-button{
+        display: none;
+    }
+}
+
+@media (max-width: 800px){
+    .bag-button{
+        display: block;
+        max-width: 5%;
+    }
+    
+    select{
+        max-width: 10%;
+        min-width: 50px;
+        display: block;
+    }
+    
+    form{
+        display: block;
+    }
+    
+    #bag{
+        display: none;
+    }
 }
