@@ -5,9 +5,11 @@
 	
 	$slot = (int)($_POST['slot'] ?? -1);
 	
+
 	if(isset($_SESSION['items'][$slot])){
 		$item = $_SESSION['items'][$slot];
 		$player = $_SESSION['player'];
+        
 		
 		switch($item->getName()){
 			case 'Bread':
@@ -22,4 +24,6 @@
 		
 		unset($_SESSION['items'][$slot]);
 	}
+header("location: index.php?scene=$_POST[scene]");
+exit;
 ?>
