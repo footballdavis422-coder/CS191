@@ -170,7 +170,21 @@ $playerItems = [
 				</main>
 			</td>
 			
-			<td class="table-small"> 
+            <td class="bag-button">
+                <form method="POST" action="use.php">
+                	<select name="slot">
+                    	<option disabled selected value=-1>Bag</option>
+                   		<?php foreach ($_SESSION['items'] as $key => $item) {
+							echo '
+                        	<option value="'.$key.'">'.$item->getName().' - '.$item->getDesc().'</option>';
+                    	}
+                    	?>
+                	</select>
+                    <input type="hidden" name="scene" value="<?php echo $id; ?>"></input>
+                	<button type="submit" name="use">Use Item</button>
+        		</form>
+            </td>
+			<td class="table-small" id="bag"> 
 				<h3>Bag</h3>
 				<table class="bag">
 					<?php
